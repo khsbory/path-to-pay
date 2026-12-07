@@ -72,6 +72,17 @@ CASE WHEN trace.id IS NULL THEN 'not_measured' ELSE 'imported' END AS voiceover_
 count(u) AS utterances, sum(CASE WHEN u.mapped = false THEN 1 ELSE 0 END) AS unmapped,
 min(CASE WHEN u.element = 'pay' THEN u.sequence ELSE null END) AS pay_utterance_order
 ORDER BY variant''',
+    'divergence': '''MATCH (p:Page {variant:'bad'})-[:STARTS_AT]->(:Element)-[tab:NEXT_FOCUS]->(first:Element)
+MATCH (p)-[:HAS_TRACE]->(trace:VoiceTrace)
+OPTIONAL MATCH (trace)-[:HAS_UTTERANCE]->(u:Utterance)-[:MAPS_TO]->(e:Element)
+WITH p, trace, first, tab,
+min(CASE WHEN e.id = first.id THEN u.sequence ELSE null END) AS first_target_vo,
+min(CASE WHEN e.sequentially_reached = true THEN u.sequence ELSE null END) AS first_shared_vo
+OPTIONAL MATCH (trace)-[:HAS_UTTERANCE]->(first_shared:Utterance {sequence:first_shared_vo})-[:MAPS_TO]->(at_vo:Element)
+RETURN p.variant AS variant, first.element AS first_tab_element, tab.step AS first_tab_order,
+first_target_vo AS same_element_vo_utterance_order, at_vo.element AS first_shared_vo_element,
+first_shared_vo AS first_shared_vo_utterance_order,
+CASE WHEN at_vo.id IS NULL THEN null ELSE at_vo.id <> first.id END AS first_step_differs''',
 }
 
 
@@ -142,13 +153,13 @@ control:$control, sequentially_reached:$reached, arrow_reached:$arrow, tabindex:
         db.close()
 
 
-def review(target=STORE, names=QUERIES):
+def review(target=STORE, names=QUERIES, *, include_utterances=True):
     import relate
     target = Path(target).resolve(strict=True)
     db = relate.Database(str(target), read_only=True)
     try:
         result = {name:db.execute(QUERIES[name]).data for name in names}
-        for row in result.get('compare', []):
+        for row in result.get('compare', []) if include_utterances else []:
             row['observed_voiceover'] = db.execute('''MATCH (:Page {variant:$v})-[:HAS_TRACE]->(:VoiceTrace)-[:HAS_UTTERANCE]->(u:Utterance)
 RETURN u.sequence AS sequence, u.utterance AS utterance, u.element AS element_id ORDER BY sequence''',
                 {'v':row['variant']}).data if row['voiceover_status'] == 'imported' else []

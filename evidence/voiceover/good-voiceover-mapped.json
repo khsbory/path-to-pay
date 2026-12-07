@@ -1,0 +1,27 @@
+{
+ "trace_id": "homemac-good-1796622977",
+ "variant": "good",
+ "site_sha256": "439348bdf14155e584262737dd34089acb4732ece8c1017256ca3824f5e0fb50",
+ "records": [
+  {
+   "order": 1,
+   "utterance": "heading level 2 Payment",
+   "element_id": "payment-title"
+  },
+  {
+   "order": 2,
+   "utterance": "Pay with the available fictional credit. No card details needed.",
+   "element_id": null
+  },
+  {
+   "order": 3,
+   "utterance": "Pay 24 demo credits button",
+   "element_id": "pay"
+  },
+  {
+   "order": 4,
+   "utterance": "Demo order complete. No payment was made.",
+   "element_id": "confirmation"
+  }
+ ]
+}

@@ -1,0 +1,292 @@
+{
+ "trace_id": "homemac-bad-1796622622",
+ "variant": "bad",
+ "site_sha256": "439348bdf14155e584262737dd34089acb4732ece8c1017256ca3824f5e0fb50",
+ "records": [
+  {
+   "order": 1,
+   "utterance": "Paper Parcel Fictional shop",
+   "element_id": null
+  },
+  {
+   "order": 2,
+   "utterance": "navigation",
+   "element_id": "navigation"
+  },
+  {
+   "order": 3,
+   "utterance": "link Demo home",
+   "element_id": "overview"
+  },
+  {
+   "order": 4,
+   "utterance": "link Shop",
+   "element_id": "nav-shop"
+  },
+  {
+   "order": 5,
+   "utterance": "link New arrivals",
+   "element_id": "nav-new"
+  },
+  {
+   "order": 6,
+   "utterance": "link Help",
+   "element_id": "nav-help"
+  },
+  {
+   "order": 7,
+   "utterance": "link Account information",
+   "element_id": "nav-account"
+  },
+  {
+   "order": 8,
+   "utterance": "link Shopping bag",
+   "element_id": "nav-bag"
+  },
+  {
+   "order": 9,
+   "utterance": "end of navigation",
+   "element_id": null
+  },
+  {
+   "order": 10,
+   "utterance": "end of banner",
+   "element_id": null
+  },
+  {
+   "order": 11,
+   "utterance": "main",
+   "element_id": "checkout"
+  },
+  {
+   "order": 12,
+   "utterance": "heading level 1 Demo checkout",
+   "element_id": "title"
+  },
+  {
+   "order": 13,
+   "utterance": "Buy one fictional notebook. Total: 24 demo credits. No real payment or personal data.",
+   "element_id": null
+  },
+  {
+   "order": 14,
+   "utterance": "heading level 2 Order summary",
+   "element_id": "summary-title"
+  },
+  {
+   "order": 15,
+   "utterance": "Notebook × 1 · 24 demo credits",
+   "element_id": null
+  },
+  {
+   "order": 16,
+   "utterance": "collapsed button",
+   "element_id": "summary-help"
+  },
+  {
+   "order": 17,
+   "utterance": "Order details collapsed summary",
+   "element_id": "details-toggle"
+  },
+  {
+   "order": 18,
+   "utterance": "link Delivery and returns",
+   "element_id": "return-policy"
+  },
+  {
+   "order": 19,
+   "utterance": "heading level 2 Recommended accessories",
+   "element_id": "recommendations-title"
+  },
+  {
+   "order": 20,
+   "utterance": "Ink pen article",
+   "element_id": null
+  },
+  {
+   "order": 21,
+   "utterance": "heading level 3 Ink pen",
+   "element_id": null
+  },
+  {
+   "order": 22,
+   "utterance": "link View ink pen",
+   "element_id": "rec-pen"
+  },
+  {
+   "order": 23,
+   "utterance": "Save ink pen button",
+   "element_id": "rec-pen-save"
+  },
+  {
+   "order": 24,
+   "utterance": "end of Ink pen article",
+   "element_id": null
+  },
+  {
+   "order": 25,
+   "utterance": "Paper folder article",
+   "element_id": null
+  },
+  {
+   "order": 26,
+   "utterance": "heading level 3 Paper folder",
+   "element_id": null
+  },
+  {
+   "order": 27,
+   "utterance": "link View paper folder",
+   "element_id": "rec-folder"
+  },
+  {
+   "order": 28,
+   "utterance": "Save paper folder button",
+   "element_id": "rec-folder-save"
+  },
+  {
+   "order": 29,
+   "utterance": "end of Paper folder article",
+   "element_id": null
+  },
+  {
+   "order": 30,
+   "utterance": "Envelope set article",
+   "element_id": null
+  },
+  {
+   "order": 31,
+   "utterance": "heading level 3 Envelope set",
+   "element_id": null
+  },
+  {
+   "order": 32,
+   "utterance": "link View envelope set",
+   "element_id": "rec-envelope"
+  },
+  {
+   "order": 33,
+   "utterance": "Save envelope set button",
+   "element_id": "rec-envelope-save"
+  },
+  {
+   "order": 34,
+   "utterance": "end of Envelope set article",
+   "element_id": null
+  },
+  {
+   "order": 35,
+   "utterance": "link Browse other stationery",
+   "element_id": "browse-more"
+  },
+  {
+   "order": 36,
+   "utterance": "heading level 2 Demo coupon",
+   "element_id": "coupon-title"
+  },
+  {
+   "order": 37,
+   "utterance": "Demo code",
+   "element_id": "coupon-label"
+  },
+  {
+   "order": 38,
+   "utterance": "DEMO Insertion at beginning of text. Demo code edit text",
+   "element_id": "coupon-code"
+  },
+  {
+   "order": 39,
+   "utterance": "Apply demo coupon button",
+   "element_id": "coupon-apply"
+  },
+  {
+   "order": 40,
+   "utterance": "collapsed button",
+   "element_id": "coupon-help"
+  },
+  {
+   "order": 41,
+   "utterance": "heading level 2 Delivery",
+   "element_id": "delivery-title"
+  },
+  {
+   "order": 42,
+   "utterance": "Choose a mock delivery method group",
+   "element_id": null
+  },
+  {
+   "order": 43,
+   "utterance": "Choose a mock delivery method",
+   "element_id": "delivery-options-title"
+  },
+  {
+   "order": 44,
+   "utterance": "Standard delivery selected radio button, 1 of 2",
+   "element_id": "delivery-standard"
+  },
+  {
+   "order": 45,
+   "utterance": " Standard delivery",
+   "element_id": null
+  },
+  {
+   "order": 46,
+   "utterance": "Store pickup radio button, 2 of 2",
+   "element_id": "delivery-pickup"
+  },
+  {
+   "order": 47,
+   "utterance": " Store pickup",
+   "element_id": null
+  },
+  {
+   "order": 48,
+   "utterance": "end of Choose a mock delivery method group",
+   "element_id": null
+  },
+  {
+   "order": 49,
+   "utterance": "Preferred mock delivery window",
+   "element_id": "delivery-window-label"
+  },
+  {
+   "order": 50,
+   "utterance": "Any demo time Preferred mock delivery window collapsed pop up button",
+   "element_id": "delivery-window"
+  },
+  {
+   "order": 51,
+   "utterance": "link Delivery restrictions",
+   "element_id": "delivery-info"
+  },
+  {
+   "order": 52,
+   "utterance": "Add a plain packing slip unchecked checkbox",
+   "element_id": "package-note"
+  },
+  {
+   "order": 53,
+   "utterance": " Add a plain packing slip",
+   "element_id": null
+  },
+  {
+   "order": 54,
+   "utterance": "heading level 2 Payment",
+   "element_id": "payment-title"
+  },
+  {
+   "order": 55,
+   "utterance": "Pay with the available fictional credit. No card details needed.",
+   "element_id": null
+  },
+  {
+   "order": 56,
+   "utterance": "Pay 24 demo credits button",
+   "element_id": "pay"
+  },
+  {
+   "order": 57,
+   "utterance": "Demo order complete. No payment was made.",
+   "element_id": "confirmation"
+  }
+ ]
+}

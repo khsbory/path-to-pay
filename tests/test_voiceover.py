@@ -11,6 +11,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class VoiceTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from pathpay.collect import collect
+        from pathpay.graph import build
+        cls.work = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.work.cleanup)
+        cls.empty = Path(cls.work.name)/'keyboard-only.rl'
+        build(collect(), cls.empty)
+
     def setUp(self):
         self.assertIsNotNone(importlib.util.find_spec('pathpay.voiceover'), 'VoiceOver import not implemented')
         from pathpay.graph import site_fingerprint
@@ -18,7 +27,7 @@ class VoiceTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.path = Path(self.tmp.name)/'copy.rl'
         self.source = Path(self.tmp.name)/'synthetic.json'
-        shutil.copyfile(ROOT/'data'/'path-to-pay.rl', self.path)
+        shutil.copyfile(self.empty, self.path)
         self.payload = {'variant':'good', 'site_sha256':site_fingerprint(), 'trace_id':'isolated-unit-test',
                         'records':[{'order':1,'utterance':'synthetic 1','element_id':'skip'},
                                    {'order':2,'utterance':'synthetic unknown','element_id':None},
@@ -67,3 +76,19 @@ class VoiceTests(unittest.TestCase):
                 result = self.run_import()
                 self.assertNotEqual(result.returncode, 0)
                 self.assertEqual(self.path.read_bytes(),original)
+
+
+class CommittedVoiceTests(unittest.TestCase):
+    def test_reopened_store_matches_the_reviewed_real_traces(self):
+        from pathpay.graph import review
+        result = review(names=['compare','divergence'])
+        self.assertEqual([(r['variant'],r['spoken_edges'],r['pay_utterance_order'],r['unmapped'])
+                          for r in result['compare']], [('bad',24,56,20),('good',1,3,1)])
+        for row in result['compare']:
+            recorded = json.loads((ROOT/'evidence'/'voiceover'/(row['variant']+'-voiceover-mapped.json')).read_text(encoding='utf8'))
+            self.assertEqual(row['observed_voiceover'],[
+                dict(sequence=r['order'],utterance=r['utterance'],element_id=r['element_id'])
+                for r in recorded['records']])
+        self.assertEqual(result['divergence'], [dict(variant='bad',first_tab_element='coupon-apply',
+            first_tab_order=1,same_element_vo_utterance_order=39,first_shared_vo_element='overview',
+            first_shared_vo_utterance_order=3,first_step_differs=True)])
