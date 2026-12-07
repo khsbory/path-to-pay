@@ -25,8 +25,9 @@ def inspect(page, cdp, url):
             'role': ax.get('role', {}).get('value', ''), 'name': ax.get('name', {}).get('value', ''),
             'state': {p['name']: p['value'].get('value') for p in ax.get('properties', [])
                       if p['name'] in ('focusable', 'disabled', 'expanded', 'hidden', 'required')},
-            'labelled_by': attrs.get('aria-labelledby', '').split(),
+            'labelled_by': attrs.get('aria-labelledby', '').split() or page.locator('#'+k).evaluate("e => Array.from(e.labels || []).map(l => l.id).filter(Boolean)"),
             'control': node['nodeName'] in ('BUTTON', 'INPUT', 'SELECT', 'TEXTAREA'),
+            'tabindex': int(attrs['tabindex']) if 'tabindex' in attrs else None,
             'landmark': page.locator('#'+k).evaluate("e => e.parentElement.closest('[data-landmark],nav[id]')?.id ?? null"),
         }
     active = lambda: page.evaluate('document.activeElement.id')
@@ -43,6 +44,13 @@ def inspect(page, cdp, url):
         raise RuntimeError('Tab sequence did not terminate or wrap')
     if 'pay' not in tab:
         raise RuntimeError('Demo payment is not keyboard reachable')
+    arrow_moves = []
+    for start in (k for k in tab if nodes[k]['role'] == 'radio'):
+        page.locator('#'+start).focus()  # Independent group probe, not a Tab edge.
+        page.keyboard.press('ArrowDown')
+        dest = active()
+        if dest != start and dest in nodes and nodes[dest]['role'] == 'radio':
+            arrow_moves.append([start, dest])
     page.locator('#pay').focus()  # Independent activation probe, not a path edge.
     page.keyboard.press('Enter')
     target = '#confirmation'
@@ -65,7 +73,7 @@ def inspect(page, cdp, url):
             raise RuntimeError('Expected skip-link focus movement was not observed')
         skip = [source, landmark, destination]
     return {'variant': url.rsplit('-',1)[-1].split('.')[0], 'nodes': nodes, 'tab': tab,
-            'skip': skip, 'activation': ['pay', target[1:]]}
+            'skip': skip, 'activation': ['pay', target[1:]], 'arrow_moves': arrow_moves}
 
 
 def collect():
