@@ -9,3 +9,8 @@ for (const button of document.querySelectorAll('button[aria-controls]')) {
     button.setAttribute('aria-expanded', String(!panel.hidden));
   });
 }
+for (const button of document.querySelectorAll('button[data-message]')) {
+  button.addEventListener('click', () => {
+    document.getElementById('demo-feedback').textContent = button.dataset.message;
+  });
+}

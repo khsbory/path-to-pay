@@ -20,10 +20,22 @@ class CheckoutTests(unittest.TestCase):
                     self.assertEqual(link.count(), 1, 'Static variant link is missing')
                     link.click()
                     expect(page.get_by_role('heading', name='Demo checkout', exact=True)).to_be_visible()
-                    for _ in range(24):
+                    ids = []
+                    for _ in range(60):
                         page.keyboard.press('Tab')
-                        if page.evaluate('document.activeElement.id') == 'pay':
+                        key = page.evaluate('document.activeElement.id')
+                        ids.append(key)
+                        if variant == 'good' and key == 'skip':
+                            page.keyboard.press('Enter')
+                            ids.append(page.evaluate('document.activeElement.id'))
+                        if key == 'pay':
                             break
+                    if variant == 'bad':
+                        self.assertGreaterEqual(len(ids), 20, 'Realistic Tab route not present yet')
+                        self.assertEqual(ids[0], 'coupon-apply', 'First action should show a misplaced positive tabindex')
+                    else:
+                        self.assertLessEqual(len(ids), 5)
+                        self.assertEqual(ids[:2], ['skip', 'payment'])
                     expect(page.get_by_role('button', name='Pay 24 demo credits')).to_be_focused()
                     page.keyboard.press('Enter')
                     expect(page.get_by_role('status')).to_have_text('Demo order complete. No payment was made.')

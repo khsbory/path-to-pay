@@ -3,18 +3,63 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkout — good variant</title><link rel="stylesheet" href="style.css"><script defer src="checkout.js"></script></head>
 <body data-variant="good">
 <a id="skip" class="skip" href="#payment">Skip to payment</a>
-<header><p>Path to Pay / synthetic demonstration</p><nav aria-label="Checkout navigation" id="navigation"><a id="overview" href="index.html">Demo home</a> <a id="summary-link" href="#summary">Order summary</a></nav></header>
-<main id="checkout" data-landmark>
+
+<header id="store-header" aria-label="Store header">
+  <p class="brand">Paper Parcel <small>Fictional shop</small></p>
+  <nav id="navigation" aria-label="Store navigation">
+<a id="overview" href="index.html">Demo home</a>
+<a id="nav-shop" href="#recommendations">Shop</a>
+<a id="nav-new" href="#recommendations">New arrivals</a>
+<a id="nav-help" href="#delivery">Help</a>
+<a id="nav-account" href="#summary">Account information</a>
+<a id="nav-bag" href="#summary">Shopping bag</a>
+  </nav>
+</header>
+<main id="checkout" aria-label="Checkout" data-landmark>
   <h1 id="title">Demo checkout</h1>
   <p>Buy one fictional notebook. Total: 24 demo credits. No real payment or personal data.</p>
-  <section id="summary" role="region" aria-labelledby="summary-title" data-landmark tabindex="-1">
-    <h2 id="summary-title">Order summary</h2><p>Notebook × 1</p>
-    <details id="details"><summary id="details-toggle">Order details</summary><p>One unlined notebook, no shipping required.</p></details>
+  <section id="summary" role="region" aria-labelledby="summary-title" data-landmark>
+    <h2 id="summary-title">Order summary</h2><p>Notebook × 1 · 24 demo credits</p>
+    <button id="summary-help" aria-label="Order summary help" type="button" aria-controls="summary-note" aria-expanded="false"><span aria-hidden="true">ⓘ</span></button>
+    <p id="summary-note" hidden>The order includes one unlined notebook.</p>
+    <details id="details"><summary id="details-toggle">Order details</summary><p>One unlined notebook.</p></details>
+    <a id="return-policy" href="#delivery">Delivery and returns</a>
+  </section>
+  <section id="recommendations" role="region" aria-labelledby="recommendations-title" data-landmark>
+    <h2 id="recommendations-title">Recommended accessories</h2>
+    <div class="cards"><article><h3>Ink pen</h3><a id="rec-pen" href="#recommendations">View ink pen</a> <button id="rec-pen-save" type="button" data-message="Recommendation saved for this demo only.">Save ink pen</button></article>
+<article><h3>Paper folder</h3><a id="rec-folder" href="#recommendations">View paper folder</a> <button id="rec-folder-save" type="button" data-message="Recommendation saved for this demo only.">Save paper folder</button></article>
+<article><h3>Envelope set</h3><a id="rec-envelope" href="#recommendations">View envelope set</a> <button id="rec-envelope-save" type="button" data-message="Recommendation saved for this demo only.">Save envelope set</button></article></div>
+    <a id="browse-more" href="#recommendations">Browse other stationery</a>
+  </section>
+  <section id="coupon" role="region" aria-labelledby="coupon-title" data-landmark>
+    <h2 id="coupon-title">Demo coupon</h2>
+    <label for="coupon-code" id="coupon-label">Demo code</label>
+    <input id="coupon-code" maxlength="12" placeholder="DEMO" autocomplete="off">
+    <button id="coupon-apply" type="button" data-message="Coupon checked. The fictional total stays the same.">Apply demo coupon</button>
+    <button id="coupon-help" aria-label="Coupon help" type="button" aria-controls="coupon-note" aria-expanded="false"><span aria-hidden="true">?</span></button>
+    <p id="coupon-note" hidden>Use DEMO if you want to try this optional control.</p>
+  </section>
+  <section id="delivery" role="region" aria-labelledby="delivery-title" data-landmark>
+    <h2 id="delivery-title">Delivery</h2>
+    <fieldset><legend id="delivery-options-title">Choose a mock delivery method</legend>
+      <label><input id="delivery-standard" name="delivery" type="radio" checked> Standard delivery</label>
+      <label><input id="delivery-pickup" name="delivery" type="radio"> Store pickup</label>
+    </fieldset>
+    <label for="delivery-window" id="delivery-window-label">Preferred mock delivery window</label>
+    <select id="delivery-window"><option>Any demo time</option><option>Morning</option><option>Afternoon</option></select>
+    <a id="delivery-info" href="#delivery">Delivery restrictions</a>
+    <label><input id="package-note" type="checkbox"> Add a plain packing slip</label>
   </section>
   <section id="payment" role="region" aria-labelledby="payment-title" data-landmark tabindex="-1">
     <h2 id="payment-title">Payment</h2>
+    <p>Pay with the available fictional credit. No card details needed.</p>
     <button id="pay" type="button">Pay 24 demo credits</button>
+    <button id="receipt-help" type="button" aria-controls="receipt-note" aria-expanded="false">Receipt help</button>
+    <p id="receipt-note" hidden>No real receipt is created.</p>
     <p id="confirmation" role="status"></p>
   </section>
+  <p id="demo-feedback" aria-live="polite"></p>
 </main>
+<footer id="footer" aria-label="Store footer"><p>Fictional data only. No information is collected.</p><a id="footer-index" href="index.html">Back to the comparison</a></footer>
 </body></html>
