@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkout — good variant</title><link rel="stylesheet" href="style.css"><script defer src="checkout.js"></script></head>
+<body data-variant="good">
+<a id="skip" class="skip" href="#payment">Skip to payment</a>
+<header><p>Path to Pay / synthetic demonstration</p><nav aria-label="Checkout navigation" id="navigation"><a id="overview" href="index.html">Demo home</a> <a id="summary-link" href="#summary">Order summary</a></nav></header>
+<main id="checkout" data-landmark>
+  <h1 id="title">Demo checkout</h1>
+  <p>Buy one fictional notebook. Total: 24 demo credits. No real payment or personal data.</p>
+  <section id="summary" role="region" aria-labelledby="summary-title" data-landmark tabindex="-1">
+    <h2 id="summary-title">Order summary</h2><p>Notebook × 1</p>
+    <details id="details"><summary id="details-toggle">Order details</summary><p>One unlined notebook, no shipping required.</p></details>
+  </section>
+  <section id="payment" role="region" aria-labelledby="payment-title" data-landmark tabindex="-1">
+    <h2 id="payment-title">Payment</h2>
+    <button id="pay" type="button">Pay 24 demo credits</button>
+    <p id="confirmation" role="status"></p>
+  </section>
+</main>
+</body></html>

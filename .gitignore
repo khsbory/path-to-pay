@@ -1,0 +1,8 @@
+.hermes/
+__pycache__/
+.venv/
+*.rl-wal
+*.rl.lock
+*.rl-shm
+.evidence/
+*.tmp
