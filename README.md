@@ -8,13 +8,16 @@ An accessibility consultant can compare a before/after flow without treating eve
 
 ## How it uses Relate
 
-- **Mode: single file, embedded Python (Relate 1.5.0).** Relate stores typed relationships and answers Cypher traversal queries in process. The snapshot is committed so reviewers can query it without recapturing a page, deploying a server, or using a service key.
-- **Graph model:** `Page` contains `Element` nodes with stable DOM ID, AX role, name and state. `NEXT_FOCUS` records Tab transitions, `SKIP_TO_LANDMARK` the observed Enter shortcut, and `ARROW_IN_GROUP` an observed movement within a radio group. `ACTIVATES` links Pay to its confirmation. `IN_LANDMARK` and `LABELLED_BY` retain structural context. `VIOLATES` links the two unnamed buttons to WCAG 4.1.2. This is not a full WCAG conformance audit.
+In the command output, `bad` is the problem page and `good` is the improved page.
+
+- **Mode: single file, embedded Python (Relate 1.5.0).**
+- Why this mode: Relate stores typed relationships and answers Cypher traversal queries in process. The snapshot is committed so reviewers can query it without recapturing a page, deploying a server, or using a service key.
+- What the graph models: `Page` contains `Element` nodes with stable DOM ID, AX role, name and state. `NEXT_FOCUS` records Tab transitions, `SKIP_TO_LANDMARK` the observed Enter shortcut, and `ARROW_IN_GROUP` an observed movement within a radio group. `ACTIVATES` links Pay to its confirmation. `IN_LANDMARK` and `LABELLED_BY` retain structural context. `VIOLATES` links the two unnamed buttons to WCAG 4.1.2. This is not a full WCAG conformance audit.
 - **What “path” means:** One action is a recorded Tab or Enter; focus on Pay is the target, so the final Enter to activate Pay is not counted. The **predicted keyboard path** comes from Chrome focus evidence. The **observed VoiceOver path** is a separate Safari recording, not something inferred from the accessibility tree. A nameless control breaks meaningful orientation, not the Tab sequence. “Not reached” means not encountered through the captured Tab cycle or tested radio-group arrow movement, not inaccessible by every method.
 
 ## Setup and run
 
-With [uv](https://docs.astral.sh/uv/getting-started/installation/) installed, this same command works in a Windows, macOS or Linux terminal from the clone. The first run can download Python 3.12 and `relate-db==1.5.0`; after dependency caching, add `--offline` just after `run`. The actual read-only query requires no network, Chrome, or keys.
+With [uv](https://docs.astral.sh/uv/getting-started/installation/) installed, run the same command from the repository root on Windows, macOS or Linux. The first run may need network access to download Python 3.12 and `relate-db==1.5.0`. The read-only query itself needs no network, Chrome, or keys.
 
 ```sh
 uv run -p 3.12 --with relate-db==1.5.0 python -m pathpay query
@@ -48,19 +51,19 @@ uv run -p 3.12 --with relate-db==1.5.0 --with playwright==1.65.3 python -m unitt
 
 - **Environment:** macOS 27.0.1, Safari 27.0.1, VoiceOver Alex (English), rate setting 55. Same frozen synthetic site; one recording per variant. The observer used VoiceOver+Right Arrow, starting from the first page item. On the bad variant the cursor started on the banner; on the good variant it started on **Skip to payment**, which was activated before the recorded traversal.
 - **What happened:** bad reached Pay on the **56th VO+Right**. Both unnamed icons were spoken as **“collapsed button”** (observations #16 and #40), without a name. The good version reached Pay after **3 VO+Right moves following skip-link activation**; that activation is additional. Both Pay activations announced “Demo order complete. No payment was made.”
-- **Limits:** this is one run on one environment per variant, not a browser/screen-reader generalization. Mappings were done by a human; ambiguous utterances remain unmapped. The blank bridge observation on activating the good skip link was not an utterance and is not in the imported sequence. VoiceOver gestures, utterance indexes, graph edges, and Chrome Tab counts are different measures. The reviewed [mapping notes and traces](evidence/voiceover/) contain only the fictional demo. Raw recordings are not in the repository.
+- **Limits:** this is one run on one environment per variant, not a browser/screen-reader generalization. The supervising AI agent, Claude Code Opus, mapped the utterances to elements; ambiguous utterances remain unmapped. The blank bridge observation on activating the good skip link was not an utterance and is not in the imported sequence. VoiceOver gestures, utterance indexes, graph edges, and Chrome Tab counts are different measures. The reviewed [mapping notes and traces](evidence/voiceover/) contain only the fictional demo. Raw recordings are not in the repository.
 
 ### Optional: Import a reviewed VoiceOver trace into a working copy
 
 Use `capture --db voiceover-review.rl` with the Playwright command above to make a new keyboard-only working copy; the bundled store already has the two reviewed traces and will refuse replacements. `python -m pathpay site-fingerprint` prints its normalized file SHA-256. A UTF-8 trace contains `trace_id`, `variant` (`good` or `bad`), `site_sha256`, and `records`. Each record has `order` (consecutive, starting at 1), `utterance` (verbatim speech), and `element_id` (an exact supplied ID, or JSON `null` when the mapping is ambiguous). Do not include any personal or production content.
 
 ```sh
-uv run --offline -p 3.12 --with relate-db==1.5.0 python -m pathpay import-voiceover reviewed-trace.json --db voiceover-review.rl
-uv run --offline -p 3.12 --with relate-db==1.5.0 python -m pathpay query compare --db voiceover-review.rl
+uv run -p 3.12 --with relate-db==1.5.0 python -m pathpay import-voiceover reviewed-trace.json --db voiceover-review.rl
+uv run -p 3.12 --with relate-db==1.5.0 python -m pathpay query compare --db voiceover-review.rl
 ```
 
-The query shows the complete ordered spoken trace, mapped or not. `SPOKEN_NEXT` links elements only when both adjacent utterances have explicit mappings. An unresolved utterance does not disappear and the importer will not infer a jump across it. The position of the mapped Pay utterance is not a count of screen-reader gestures, and is shown separately from the predicted keyboard path. Keep raw audio and unreviewed traces out of the submission.
+The graph stores VoiceOver utterance text with element links where a mapping is available; it does not store raw audio. The query shows the complete ordered spoken trace, mapped or not. `SPOKEN_NEXT` links elements only when both adjacent utterances have explicit mappings. An unresolved utterance does not disappear and the importer will not infer a jump across it. The position of the mapped Pay utterance is not a count of screen-reader gestures, and is shown separately from the predicted keyboard path. Keep raw audio and unreviewed traces out of the submission.
 
 ## Prior work and tools
 
-This is a fresh project started December 7, 2026. No earlier project source, graphs, user data, or assets were copied; an earlier disposable Relate smoke test informed the API choice. Third-party dependencies: Relate (embedded Cypher), Playwright, and Chrome (keyboard/AX capture). Hermes GPT assisted implementation, test authoring, and documentation; Claude Code Opus coordinated specification and review. Fish Audio is planned for synthetic demo narration only; no narration has been generated for this draft. The runtime does not call an AI model. Apache-2.0 project license; no sponsor branding or endorsement implied.
+This is a fresh project started December 7, 2026. No earlier project source, graphs, user data, or assets were copied; an earlier disposable Relate smoke test informed the API choice. Third-party dependencies: Relate (embedded Cypher), Playwright, and Chrome (keyboard/AX capture). AI agents wrote the code, tests, and documentation, captured the screens, and edited the video. Claude Code Opus coordinated specification and review. The demo video uses Fish Audio AI narration and discloses it on screen. The VoiceOver audio in the video is an actual recording. The runtime does not call an AI model. Apache-2.0 project license; no sponsor branding or endorsement implied.
